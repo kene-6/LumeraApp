@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumera Demo dApp</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 28px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.6rem;
+    }
+
+    p {
+      opacity: 0.85;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #00f5a0, #00d9f5);
+      color: #000;
+      font-weight: bold;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .status {
+      margin-top: 18px;
+      font-size: 0.9rem;
+    }
+
+    .address {
+      margin-top: 10px;
+      word-break: break-all;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 0.75rem;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>🌌 Lumera dApp</h1>
+    <p>
+      A simple Cosmos SDK demo dApp built for the Lumera ecosystem.
+      Connect your wallet to verify interaction.
+    </p>
+
+    <button onclick="connectWallet()">Connect Keplr Wallet</button>
+
+    <div class="status" id="status"></div>
+    <div class="address" id="address"></div>
+
+    <div class="footer">
+      Built by Ekene · Lumera Network
+    </div>
+  </div>
+
+  <script>
+    async function connectWallet() {
+      const status = document.getElementById("status");
+      const addressDiv = document.getElementById("address");
+
+      if (!window.keplr) {
+        status.innerText =
+          "❌ Keplr not detected. Open this site inside Keplr mobile browser or use desktop.";
+        return;
+      }
+
+      const chainId = "lumera-mainnet-1";
+
+      try {
+        await window.keplr.enable(chainId);
+
+        const signer = window.keplr.getOfflineSigner(chainId);
+        const accounts = await signer.getAccounts();
+
+        status.innerText = "✅ Wallet connected successfully";
+        addressDiv.innerText = "Address: " + accounts[0].address;
+      } catch (err) {
+        console.error(err);
+        status.innerText = "❌ Wallet connection failed";
+      }
+    }
+  </script>
+
+</body>
+</html>
